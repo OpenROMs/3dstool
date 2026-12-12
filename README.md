@@ -235,7 +235,8 @@ The suite has two parts:
 
 ## License
 
-GNU General Public License v3.0. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE) and [ATTRIBUTION.md](ATTRIBUTION.md) for
+third-party notices and vendored-library licenses.
 
 ## Attribution
 
@@ -249,11 +250,15 @@ by the public documentation and behaviour of:
 
 No source code from those projects was copied. The embedded RSA-2048 key is a
 test key generated for this repository and must not be used for production
-content.
+content. See [ATTRIBUTION.md](ATTRIBUTION.md) for the full notices.
 
 ## Vendored libraries
 
 - **mbedtls** (Apache-2.0) for RSA-2048 and SHA-256. See
-  [`vendor/mbedtls/LICENSE`](vendor/mbedtls/LICENSE).
+  [`vendor/mbedtls/LICENSE`](vendor/mbedtls/LICENSE) and
+  [`vendor/mbedtls/apache-2.0.txt`](vendor/mbedtls/apache-2.0.txt).
 - **libyaml** (MIT) for RSF parsing. See
   [`vendor/libyaml/LICENSE`](vendor/libyaml/LICENSE).
+
+Both licenses are compatible with distributing 3dstool under the MIT License.
+The vendored files keep their own licenses.
