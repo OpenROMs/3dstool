@@ -3,3 +3,6 @@ build-*/
 *.o
 *.obj
 *.exe
+dist/
+*.tar.gz
+*.zip
