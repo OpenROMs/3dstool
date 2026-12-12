@@ -11,7 +11,7 @@ Copyright (c) 2015-2022 Jakcron
 Copyright (c) 2026 OpenROMs contributors
 ```
 
-## Format references and merged sources
+## Upstream projects and format references
 
 3dstool is an independent C++ implementation. The format knowledge was informed
 by the public documentation and behaviour of the following MIT-licensed
@@ -32,7 +32,8 @@ projects. No source code from them is included in this repository.
 - Used for: NCCH/CCI/CIA construction and the RomFS/IVFC layout.
 
 Both upstream projects are MIT-licensed, which is compatible with distributing
-3dstool under the MIT License.
+3dstool under the MIT License. All original 3dstool code is MIT-licensed. The
+vendored libraries below retain their own licenses.
 
 ## Vendored libraries
 
