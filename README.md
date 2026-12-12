@@ -182,7 +182,13 @@ instead. `--dlc` builds a DLC CIA and `--rand` randomises the ticket title key.
 3dstool build --cia  -o app.cia -i app.cxi:0:0 --rsf app.rsf
 ```
 
-A subset of the makerom RSF is read. A minimal example:
+A subset of the makerom RSF is read. Some makerom compatibility flags are
+accepted: `--dlc` sets the TMD title type to DLC, `--rand` randomises the
+ticket title key, and `--target`, `--devcci`, `--alignwr` and `--desc` are
+currently no-ops. `--elf` is accepted but reports that ELF conversion is not
+implemented.
+
+A minimal RSF example:
 
 ```yaml
 TitleInfo:
