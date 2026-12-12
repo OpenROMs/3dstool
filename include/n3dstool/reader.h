@@ -159,6 +159,7 @@ struct TmdView {
   TmdHeader hdr{};
   std::vector<TmdContentInfo> info;
   std::vector<TmdContentChunk> chunks;
+  uint64_t size = 0;
 
   void load(const std::shared_ptr<ByteSource>& source, uint64_t offset);
 };
@@ -168,6 +169,9 @@ struct TikView {
   uint64_t base = 0;
   TikSignature sig{};
   TikHeader hdr{};
+  TikContentIndexHeader index_header{};
+  std::vector<TikContentIndex> index;
+  uint64_t size = 0;
 
   void load(const std::shared_ptr<ByteSource>& source, uint64_t offset);
 };
@@ -179,6 +183,9 @@ struct FirmView {
 
   void load(const std::shared_ptr<ByteSource>& source, uint64_t offset);
 };
+
+bool verify_tmd(const TmdView& view);
+bool verify_tik(const TikView& view);
 
 void info_file(const InfoOptions& opts);
 void extract_file(const ExtractOptions& opts);

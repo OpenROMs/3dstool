@@ -3,6 +3,8 @@
 #include <cstdio>
 #include <cstring>
 
+#include "n3dstool/crypto.h"
+
 namespace n3d {
 
 void TmdView::load(const std::shared_ptr<ByteSource>& source, uint64_t offset) {
@@ -23,6 +25,25 @@ void TmdView::load(const std::shared_ptr<ByteSource>& source, uint64_t offset) {
   src->read(info_offset, info.data(), sizeof(TmdContentInfo) * 64);
   chunks.resize(count);
   if (count != 0) src->read(chunk_offset, chunks.data(), sizeof(TmdContentChunk) * count);
+  size = chunk_offset - offset + sizeof(TmdContentChunk) * count;
+}
+
+bool verify_tmd(const TmdView& view) {
+  const auto digest = sha256(&view.hdr, sizeof(view.hdr));
+  if (signature_is_blank(view.sig.data)) {
+    std::printf("  [SKIP] TMD signature is blank\n");
+    return true;
+  }
+  if (view.sig.sig_type.get() != 0x00010004) {
+    std::printf("  [SKIP] TMD signature type 0x%08x\n", view.sig.sig_type.get());
+    return true;
+  }
+  if (rsa2048_verify(view.sig.data, digest.data())) {
+    std::printf("  [ OK ] TMD signature (3dstool test key)\n");
+    return true;
+  }
+  std::printf("  [FAIL] TMD signature\n");
+  return false;
 }
 
 void print_tmd_info(const TmdView& view, bool verbose) {

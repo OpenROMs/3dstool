@@ -77,6 +77,18 @@ int verify_file(const VerifyOptions& opts) {
       failures = verify_firm(view, opts.verbose);
       break;
     }
+    case Format::Tmd: {
+      TmdView view;
+      view.load(source, 0);
+      failures = verify_tmd(view) ? 0 : 1;
+      break;
+    }
+    case Format::Tik: {
+      TikView view;
+      view.load(source, 0);
+      failures = verify_tik(view) ? 0 : 1;
+      break;
+    }
     default:
       fail("verification is not supported for this input type");
   }

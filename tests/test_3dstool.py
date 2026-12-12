@@ -127,18 +127,26 @@ def main():
     run("extract", "-i", cxi, "-o", raw, "--raw")
     exefs_info = run("info", "-i", raw / "exefs.bin").stdout
     check("ExeFS" in exefs_info, "standalone ExeFS info")
+    check("verification passed" in run("verify", "-i", raw / "exefs.bin").stdout,
+          "standalone ExeFS verification")
     exefs_out = ROOT / "exefs_out"
     run("extract", "-i", raw / "exefs.bin", "-o", exefs_out)
     check((exefs_out / ".code").read_bytes() == code, "standalone ExeFS extraction")
 
     romfs_info = run("info", "-i", raw / "romfs.bin").stdout
     check("RomFS (IVFC)" in romfs_info, "standalone RomFS info")
+    check("verification passed" in run("verify", "-i", raw / "romfs.bin").stdout,
+          "standalone RomFS verification")
     romfs_out = ROOT / "romfs_out"
     run("extract", "-i", raw / "romfs.bin", "-o", romfs_out)
     check((romfs_out / "hello.txt").read_bytes() == hello, "standalone RomFS extraction")
 
     check("TMD" in run("info", "-i", cia_out / "tmd.bin").stdout, "TMD info")
     check("Ticket" in run("info", "-i", cia_out / "tik.bin").stdout, "ticket info")
+    check("verification passed" in run("verify", "-i", cia_out / "tmd.bin").stdout,
+          "standalone TMD verification")
+    check("verification passed" in run("verify", "-i", cia_out / "tik.bin").stdout,
+          "standalone ticket verification")
 
     firm_payload = b"FIRM section payload\n" * 10
     firm_header = bytearray(0x200)

@@ -105,8 +105,9 @@ to `content/<index>.ncch` and unpacked into `content/<index>/`; `tik.bin`,
 ```
 
 Verification checks header signatures, ExHeader/ExeFS/RomFS hashes, the IVFC
-hash tree, TMD info-record and content hashes, and ticket signatures. The exit
-status is non-zero if any check fails.
+hash tree, TMD info-record and content hashes, and ticket signatures. Standalone
+`tmd.bin` and `tik.bin` files can be verified too (signature only, since the
+content data is not present). The exit status is non-zero if any check fails.
 
 ### Build
 

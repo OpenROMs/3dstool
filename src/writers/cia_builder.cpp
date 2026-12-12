@@ -63,7 +63,7 @@ Bytes build_cia(const CiaBuildOptions& opts) {
   auto* tmd_chunks = reinterpret_cast<TmdContentChunk*>(
       tmd.data() + sizeof(TmdSignature) + sizeof(TmdHeader) + sizeof(TmdContentInfo) * 64);
 
-  tmd_sig->sig_type = 0x10000;
+  tmd_sig->sig_type = 0x00010004;
   std::memcpy(tmd_hdr->issuer, "Root-CA00000003-CP0000000b", 26);
   tmd_hdr->format_version = 1;
   wr_be64(tmd_hdr->title_id, title_id);
@@ -106,7 +106,7 @@ Bytes build_cia(const CiaBuildOptions& opts) {
   auto* index_data = reinterpret_cast<TikContentIndex*>(
       tik.data() + sizeof(TikSignature) + sizeof(TikHeader) + sizeof(TikContentIndexHeader));
 
-  tik_sig->sig_type = 0x10000;
+  tik_sig->sig_type = 0x00010004;
   std::memcpy(tik_hdr->issuer, "Root-CA00000003-XS0000000c", 26);
   tik_hdr->format_version = 1;
   wr_be64(tik_hdr->title_id, title_id);
